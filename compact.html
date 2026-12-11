@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Profile — Web Crate</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #000000;
+      --surface: #0d0d0d;
+      --surface-2: #151515;
+      --line: #222222;
+      --ink: #f2f2f2;
+      --muted: #9a9a9a;
+      --blue: #2f8cff;
+      --blue-soft: #7cc4ff;
+      --blue-hot: #00b4ff;
+      --purple: #8068dc;
+      --pink: #e26b89;
+      --gold: #f5c542;
+      --edge: rgba(77, 163, 255, 0.52);
+      --danger: #ff7b84;
+      --ok: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse at 50% 18%, #141724 0, #050505 52%, #000000 100%);
+      color: var(--ink);
+      font: 15px/1.5 Inter, "Google Sans", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue-hot);
+      outline-offset: 2px;
+    }
+
+    /* ==================== TOP BAR ==================== */
+    .topbar {
+      height: 76px;
+      padding: 0 clamp(18px, 5vw, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 4px 12px rgba(97, 126, 231, 0.45));
+      transition: transform 0.25s;
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-6deg) scale(1.06);
+    }
+
+    .brand-mark svg {
+      width: 38px;
+      height: 38px;
+    }
+
+    .brand-accent {
+      background: linear-gradient(100deg, #4285f4, #8068dc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-pill {
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(21, 21, 21, 0.85);
+      color: #c8d2e5;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-1px);
+      border-color: #3a5fa8;
+      background: #1b2232;
+      color: var(--blue-soft);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px 4px 5px;
+      border: 1px solid rgba(77, 163, 255, 0.4);
+      border-radius: 999px;
+      background: rgba(14, 21, 37, 0.9);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .user-chip-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1a2d54;
+      color: var(--blue-soft);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      overflow: hidden;
+    }
+
+    .user-chip-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==================== STAGE ==================== */
+    .stage {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 20px 20px 56px;
+    }
+
+    .card {
+      width: min(100%, 520px);
+      border: 1px solid var(--edge);
+      border-radius: 26px;
+      background:
+        radial-gradient(110% 80% at 50% 0%, rgba(47, 140, 255, 0.13), transparent 58%),
+        rgba(13, 13, 13, 0.94);
+      box-shadow:
+        0 0 0 1px rgba(47, 140, 255, 0.12),
+        0 0 22px rgba(47, 140, 255, 0.28),
+        0 0 54px rgba(0, 180, 255, 0.14),
+        0 18px 46px rgba(0, 0, 0, 0.68);
+      overflow: hidden;
+      animation: rise 0.55s both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* ==================== SIGNED-OUT ==================== */
+    .auth-view {
+      padding: 34px 30px 28px;
+      text-align: center;
+    }
+
+    .auth-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 14px;
+      padding: 5px 12px;
+      border: 1px solid rgba(77, 163, 255, 0.3);
+      border-radius: 999px;
+      background: rgba(20, 32, 58, 0.65);
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .auth-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-hot);
+      box-shadow: 0 0 10px var(--blue-hot);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 5vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+    }
+
+    .gradient {
+      background: linear-gradient(100deg, #4285f4 10%, #8068dc 55%, #e26b89 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .g-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+    }
+
+    .google-btn {
+      width: min(100%, 300px);
+      height: 46px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: #141720;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .google-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(77, 163, 255, 0.65);
+      background: #1a1f2d;
+      box-shadow: 0 0 20px rgba(47, 140, 255, 0.35), 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .google-btn svg {
+      width: 19px;
+      height: 19px;
+      flex: none;
+    }
+
+    .demo-chooser {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid #252c3d;
+      border-radius: 18px;
+      background: rgba(18, 22, 32, 0.85);
+      text-align: left;
+      animation: rise 0.25s both;
+    }
+
+    .demo-chooser-title {
+      margin: 0 0 10px;
+      color: #c8d2e5;
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+
+    .demo-accounts {
+      display: grid;
+      gap: 8px;
+    }
+
+    .demo-account-btn {
+      width: 100%;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 1px solid #262c3b;
+      border-radius: 13px;
+      background: #0f121a;
+      color: var(--ink);
+      text-align: left;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s;
+    }
+
+    .demo-account-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--blue-hot);
+      background: #151b28;
+    }
+
+    .demo-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #2f8cff, #8068dc);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      flex: none;
+    }
+
+    .demo-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-meta strong {
+      font-size: 13.5px;
+      font-weight: 650;
+    }
+
+    .demo-meta span {
+      color: var(--muted);
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .note {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border: 1px dashed #2a2f3c;
+      border-radius: 15px;
+      background: rgba(16, 18, 24, 0.72);
+      color: var(--muted);
+      font-size: 12.5px;
+      text-align: left;
+    }
+
+    .note code {
+      color: var(--blue-soft);
+      font-size: 11.5px;
+      word-break: break-all;
+    }
+
+    .note.warn {
+      border-color: rgba(245, 197, 66, 0.45);
+      color: #e8cf86;
+    }
+
+    .setup-details summary {
+      color: #d6deed;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .setup-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .setup-details summary::after {
+      content: " +";
+      color: var(--blue-soft);
+    }
+
+    .setup-details[open] summary::after {
+      content: " −";
+    }
+
+    .setup-form {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #2b3140;
+      border-radius: 11px;
+      background: #0a0c12;
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .field:focus {
+      outline: none;
+      border-color: var(--blue-hot);
+      box-shadow: 0 0 0 2px rgba(0, 180, 255, 0.2);
+    }
+
+    .setup-form .field {
+      flex: 1 1 210px;
+    }
+
+    .mini-btn {
+      padding: 8px 13px;
+      border: 1px solid #2e3952;
+      border-radius: 11px;
+      background: #17233b;
+      color: var(--blue-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--blue-hot);
+      background: #1d2f52;
+      color: #ffffff;
+    }
+
+    /* ==================== SIGNED-IN PROFILE ==================== */
+    .profile-banner {
+      height: 92px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(0, 180, 255, 0.38), transparent 55%),
+        radial-gradient(circle at 82% 20%, rgba(226, 107, 137, 0.28), transparent 55%),
+        linear-gradient(125deg, #0d1d3b 0%, #191339 55%, #12121a 100%);
+      border-bottom: 1px solid rgba(77, 163, 255, 0.2);
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 14px 18px;
+    }
+
+    .profile-body {
+      padding: 0 28px 28px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      margin: -48px auto 14px;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 50%;
+      border: 3px solid var(--blue-hot);
+      background: linear-gradient(145deg, #16294f, #11172a);
+      color: var(--blue-soft);
+      font-size: 32px;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(0, 180, 255, 0.55), 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .name {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .email {
+      margin: 3px 0 10px;
+      color: var(--muted);
+      font-size: 13.5px;
+      word-break: break-all;
+    }
+
+    .bio {
+      margin: 0 auto 14px;
+      max-width: 38ch;
+      color: #c8d2e5;
+      font-size: 13.5px;
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border: 1px solid rgba(77, 163, 255, 0.28);
+      border-radius: 999px;
+      background: #12203b;
+      color: var(--blue-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge.verified {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(16, 56, 42, 0.55);
+      color: var(--ok);
+    }
+
+    .badge.demo {
+      border-color: rgba(245, 197, 66, 0.4);
+      background: rgba(58, 47, 16, 0.65);
+      color: var(--gold);
+    }
+
+    .edit-panel {
+      margin: 0 0 18px;
+      padding: 14px;
+      border: 1px solid #262e42;
+      border-radius: 16px;
+      background: rgba(18, 21, 29, 0.9);
+      text-align: left;
+      display: grid;
+      gap: 10px;
+    }
+
+    .edit-label {
+      display: grid;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    dl {
+      margin: 0 0 18px;
+      padding: 4px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(21, 21, 21, 0.72);
+      text-align: left;
+    }
+
+    dl div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      font-size: 13px;
+    }
+
+    dl div + div {
+      border-top: 1px solid #1c1c1c;
+    }
+
+    dt {
+      color: var(--muted);
+    }
+
+    dd {
+      margin: 0;
+      color: #e2e6ef;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .ideas-box {
+      margin: 0 0 20px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(17, 19, 25, 0.76);
+      text-align: left;
+    }
+
+    .ideas-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .ideas-title {
+      margin: 0;
+      color: #d4dbe8;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .ideas-count {
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #14203a;
+      color: var(--blue-soft);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .ideas-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .idea-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid #20242e;
+      border-radius: 11px;
+      background: rgba(12, 13, 18, 0.85);
+    }
+
+    .idea-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #e4e9f2;
+      font-size: 13px;
+    }
+
+    .idea-link {
+      flex: none;
+      color: var(--blue-soft);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .idea-link:hover {
+      text-decoration: underline;
+    }
+
+    .ideas-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #3fa0ff, #1f6bff);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(47, 140, 255, 0.65), 0 0 30px rgba(0, 180, 255, 0.3);
+    }
+
+    .btn.primary:hover {
+      box-shadow: 0 0 22px rgba(0, 180, 255, 0.9), 0 0 50px rgba(47, 140, 255, 0.5);
+    }
+
+    .btn.secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .btn.secondary:hover {
+      border-color: #3a5fa8;
+      color: var(--blue-soft);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: #cccccc;
+    }
+
+    .btn.ghost:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      padding: 10px 18px;
+      border: 1px solid rgba(77, 163, 255, 0.45);
+      border-radius: 999px;
+      background: rgba(13, 18, 30, 0.95);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 560px) {
+      .topbar {
+        height: 64px;
+        padding: 0 16px;
+      }
+
+      .user-chip-name {
+        display: none;
+      }
+
+      .auth-view {
+        padding: 28px 20px 24px;
+      }
+
+      .profile-body {
+        padding: 0 18px 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="topbar">
+    <a class="brand" href="promptly.html" aria-label="Web Crate home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <defs>
+            <linearGradient id="crate-top" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a9c8ff"></stop>
+              <stop offset="1" stop-color="#7aa7ff"></stop>
+            </linearGradient>
+            <linearGradient id="crate-left" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4285f4"></stop>
+              <stop offset="1" stop-color="#2f5fd0"></stop>
+            </linearGradient>
+            <linearGradient id="crate-right" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8068dc"></stop>
+              <stop offset="1" stop-color="#5a43b8"></stop>
+            </linearGradient>
+          </defs>
+          <polygon points="24,3 43,14 24,25 5,14" fill="url(#crate-top)"></polygon>
+          <polygon points="5,14 24,25 24,45 5,34" fill="url(#crate-left)"></polygon>
+          <polygon points="43,14 24,25 24,45 43,34" fill="url(#crate-right)"></polygon>
+          <g stroke="rgba(0,0,0,0.35)" stroke-width="1.6" stroke-linecap="round">
+            <line x1="14.5" y1="8.5" x2="33.5" y2="19.5"></line>
+            <line x1="33.5" y1="8.5" x2="14.5" y2="19.5"></line>
+            <line x1="5" y1="24" x2="24" y2="35"></line>
+            <line x1="43" y1="24" x2="24" y2="35"></line>
+          </g>
+          <polyline points="5,14 24,25 43,14" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-linejoin="round"></polyline>
+        </svg>
+      </span>
+      <span class="brand-name">Web <span class="brand-accent">Crate</span></span>
+    </a>
+
+    <nav class="top-links" aria-label="Main navigation">
+      <a class="nav-pill" href="promptly.html">Home</a>
+      <a class="nav-pill" href="Selling.html">Pricing</a>
+      <span class="user-chip" id="top-user-chip" hidden>
+        <span class="user-chip-avatar" id="top-avatar" aria-hidden="true"></span>
+        <span class="user-chip-name" id="top-user-name"></span>
+      </span>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="stage">
+    <div class="card">
+
+      <!-- SIGNED OUT -->
+      <section class="auth-view" id="signed-out" aria-labelledby="auth-heading">
+        <span class="auth-kicker">
+          <span class="auth-kicker-dot" aria-hidden="true"></span>
+          Creator Account
+        </span>
+        <h1 id="auth-heading">Sign in to <span class="gradient">Web Crate</span></h1>
+        <p class="sub">Connect your Google account to open your creator profile and track saved ideas.</p>
+
+        <div class="g-wrap">
+          <div id="g-btn"></div>
+          <button class="google-btn" id="google-fallback-btn" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.9-5.4 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.9 9.1-9.3 0-.6-.1-1.1-.2-1.6H12z"/>
+              <path fill="#34A853" d="M3.7 7.3l3.2 2.3C7.7 7.7 9.7 6.3 12 6.3c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.4 14.6 2.5 12 2.5 8.3 2.5 5.1 4.6 3.7 7.3z" opacity=".9"/>
+              <path fill="#FBBC05" d="M12 21.5c2.5 0 4.7-.8 6.3-2.3l-3-2.5c-.8.6-1.9 1-3.3 1-2.5 0-4.7-1.7-5.5-4l-3.3 2.5c1.5 3.1 4.8 5.3 8.8 5.3z"/>
+              <path fill="#4285F4" d="M21.1 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.4c-.3 1.2-1 2.2-2.1 2.9l3 2.5c1.8-1.6 2.8-4.1 2.8-7.7z"/>
+            </svg>
+            <span id="fallback-label">Continue with Google</span>
+          </button>
+        </div>
+
+        <div class="demo-chooser" id="demo-chooser" hidden>
+          <p class="demo-chooser-title">Choose a Google demo account to preview:</p>
+          <div class="demo-accounts">
+            <button class="demo-account-btn" type="button" data-demo-name="Alex Rivera" data-demo-email="alex.rivera@gmail.com" data-demo-bio="Full-stack creator shipping micro-SaaS tools on Web Crate.">
+              <span class="demo-avatar">AR</span>
+              <span class="demo-meta">
+                <strong>Alex Rivera</strong>
+                <span>alex.rivera@gmail.com</span>
+              </span>
+            </button>
+            <button class="demo-account-btn" type="button" data-demo-name="Maya Chen" data-demo-email="maya.chen@gmail.com" data-demo-bio="Product designer crafting landing pages & brand concepts.">
+              <span class="demo-avatar">MC</span>
+              <span class="demo-meta">
+                <strong>Maya Chen</strong>
+                <span>maya.chen@gmail.com</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <p class="note warn" id="note-file" hidden>
+          Google OAuth cannot run from a <code>file://</code> URL. Serve this folder over localhost
+          (e.g. VS Code Live Server at <code>http://127.0.0.1:5500/compact.html</code>), or use the demo preview above.
+        </p>
+
+        <div class="note" id="note-setup" hidden>
+          <details class="setup-details">
+            <summary>Configure real Google OAuth Client ID</summary>
+            <p style="margin: 8px 0 0;">
+              Create an OAuth 2.0 <b>Web application</b> Client ID in Google Cloud Console, add this page’s origin under
+              <i>Authorized JavaScript origins</i>, then paste it below (or into <code>CLIENT_ID</code> in this file):
+            </p>
+            <form class="setup-form" id="client-id-form">
+              <input class="field" id="client-id-input" type="text" placeholder="1234567890-abc.apps.googleusercontent.com" aria-label="Google OAuth Client ID">
+              <button class="mini-btn" type="submit">Activate</button>
+            </form>
+          </details>
+        </div>
+      </section>
+
+      <!-- SIGNED IN -->
+      <section id="signed-in" hidden aria-labelledby="p-name">
+        <div class="profile-banner">
+          <button class="mini-btn" id="edit-toggle" type="button">Edit profile</button>
+        </div>
+
+        <div class="profile-body">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <h1 class="name" id="p-name"></h1>
+          <p class="email" id="p-email"></p>
+          <p class="bio" id="p-bio"></p>
+
+          <div class="badges">
+            <span class="badge verified" id="p-verified" hidden>✓ Verified Google Email</span>
+            <span class="badge demo" id="p-demo" hidden>Demo mode</span>
+            <span class="badge" id="p-provider">Google Account</span>
+          </div>
+
+          <form class="edit-panel" id="edit-form" hidden>
+            <label class="edit-label">
+              Display name
+              <input class="field" id="edit-name" type="text" maxlength="50" required>
+            </label>
+            <label class="edit-label">
+              Creator bio
+              <input class="field" id="edit-bio" type="text" maxlength="120" placeholder="What are you building on Web Crate?">
+            </label>
+            <div class="edit-actions">
+              <button class="mini-btn" id="edit-cancel" type="button">Cancel</button>
+              <button class="btn primary" style="padding: 7px 14px; font-size: 12.5px;" type="submit">Save</button>
+            </div>
+          </form>
+
+          <dl>
+            <div><dt>Account type</dt><dd id="p-account-type">Google</dd></div>
+            <div><dt>Member since</dt><dd id="p-since"></dd></div>
+            <div><dt>Last sign-in</dt><dd id="p-last"></dd></div>
+            <div><dt>Saved ideas</dt><dd id="p-ideas-stat">0</dd></div>
+          </dl>
+
+          <section class="ideas-box" aria-label="Your saved Web Crate ideas">
+            <div class="ideas-head">
+              <h2 class="ideas-title">Recent Web Crate Ideas</h2>
+              <span class="ideas-count" id="ideas-count">0</span>
+            </div>
+            <div class="ideas-list" id="ideas-list"></div>
+          </section>
+
+          <div class="row">
+            <a class="btn primary" href="promptly.html">Create New Idea</a>
+            <button class="btn ghost" id="signout" type="button">Sign out</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ▼▼ Paste your Google OAuth Web Client ID here, or enter it via the page setup panel ▼▼
+    const CLIENT_ID = "YOUR_CLIENT_ID.apps.googleusercontent.com";
+
+    const PROFILE_KEY = "webcrate_profile";
+    const CLIENT_KEY = "webcrate_google_client_id";
+    const PROMPTS_KEY = "promptly-saved-prompts-v1";
+    const $ = (id) => document.getElementById(id);
+
+    const readJson = (key, fallback = null) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const writeJson = (key, val) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    };
+
+    const removeKey = (key) => {
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+    };
+
+    function getClientId() {
+      const saved = (() => {
+        try { return localStorage.getItem(CLIENT_KEY) || ""; } catch { return ""; }
+      })();
+      if (saved && saved.includes(".apps.googleusercontent.com")) return saved;
+      return !CLIENT_ID.startsWith("YOUR_") ? CLIENT_ID : "";
+    }
+
+    let toastTimer;
+    function notify(msg) {
+      const toast = $("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    /* Decode Google ID token payload cleanly for profile display (verify on a backend for sensitive auth) */
+    function parseJwt(token) {
+      const b64 = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function isSafeImageUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url, window.location.href);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function handleCredential(resp) {
+      try {
+        const c = parseJwt(resp.credential);
+        const prev = readJson(PROFILE_KEY);
+        const now = Date.now();
+        const sameUser = prev && prev.sub === c.sub && !prev.demo;
+
+        writeJson(PROFILE_KEY, {
+          sub: c.sub,
+          demo: false,
+          name: (sameUser && prev.name) || c.name || c.given_name || "Google user",
+          email: c.email || "",
+          bio: (sameUser && prev.bio) || "Building ideas on Web Crate",
+          verified: !!c.email_verified,
+          picture: isSafeImageUrl(c.picture) ? c.picture : "",
+          since: sameUser ? prev.since : now,
+          last: now
+        });
+
+        render();
+        notify("Signed in with Google");
+      } catch (err) {
+        console.error("Google sign-in failed:", err);
+        notify("Sign-in failed — check console");
+      }
+    }
+
+    const fmt = (t, withTime) => new Date(t).toLocaleString(
+      undefined,
+      withTime ? { dateStyle: "medium", timeStyle: "short" } : { dateStyle: "medium" }
+    );
+
+    function renderAvatarInto(container, profile) {
+      container.textContent = "";
+      const initials = (profile.name || "?")
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((w) => w[0].toUpperCase())
+        .join("") || "?";
+
+      if (!isSafeImageUrl(profile.picture)) {
+        container.textContent = initials;
+        return;
+      }
+
+      const img = new Image();
+      img.alt = "";
+      img.referrerPolicy = "no-referrer";
+      img.src = profile.picture;
+      img.onerror = () => { container.textContent = initials; };
+      container.appendChild(img);
+    }
+
+    function renderSavedIdeas() {
+      const raw = readJson(PROMPTS_KEY, []);
+      const items = Array.isArray(raw) ? raw : [];
+      $("p-ideas-stat").textContent = String(items.length);
+      $("ideas-count").textContent = String(items.length);
+
+      const list = $("ideas-list");
+      list.replaceChildren();
+
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "ideas-empty";
+        empty.textContent = "No saved ideas yet — create one on the home page to track it here.";
+        list.appendChild(empty);
+        return;
+      }
+
+      items.slice(0, 4).forEach((item) => {
+        if (!item || typeof item.text !== "string") return;
+        const row = document.createElement("div");
+        row.className = "idea-row";
+
+        const name = document.createElement("span");
+        name.className = "idea-name";
+        name.textContent = item.text;
+
+        const link = document.createElement("a");
+        link.className = "idea-link";
+        const dest = new URL("Selling.html", window.location.href);
+        dest.searchParams.set("prompt", item.text);
+        link.href = dest.href;
+        link.textContent = "Set price →";
+
+        row.append(name, link);
+        list.appendChild(row);
+      });
+    }
+
+    function render() {
+      const profile = readJson(PROFILE_KEY);
+      const isFile = location.protocol === "file:";
+      const activeClientId = getClientId();
+      const canUseRealGoogle = !!activeClientId && !isFile;
+
+      $("signed-out").hidden = !!profile;
+      $("signed-in").hidden = !profile;
+      $("top-user-chip").hidden = !profile;
+      $("note-file").hidden = !isFile;
+      $("note-setup").hidden = !!activeClientId;
+      $("google-fallback-btn").hidden = canUseRealGoogle;
+      $("g-btn").hidden = !canUseRealGoogle;
+
+      if (!profile) {
+        $("demo-chooser").hidden = true;
+        return;
+      }
+
+      $("p-name").textContent = profile.name;
+      $("p-email").textContent = profile.email;
+      $("p-bio").textContent = profile.bio || "Building ideas on Web Crate";
+      $("p-verified").hidden = !profile.verified;
+      $("p-demo").hidden = !profile.demo;
+      $("p-provider").textContent = profile.demo ? "Preview Profile" : "Google OAuth";
+      $("p-account-type").textContent = profile.demo ? "Google Preview (Demo)" : "Google";
+      $("p-since").textContent = fmt(profile.since, false);
+      $("p-last").textContent = fmt(profile.last, true);
+
+      $("top-user-name").textContent = profile.name;
+      renderAvatarInto($("avatar"), profile);
+      renderAvatarInto($("top-avatar"), profile);
+      renderSavedIdeas();
+    }
+
+    let initializedClientId = "";
+    function initGoogle() {
+      const activeClientId = getClientId();
+      if (!activeClientId || location.protocol === "file:") return;
+      if (!window.google || !google.accounts || !google.accounts.id) return;
+      if (initializedClientId === activeClientId) return;
+
+      initializedClientId = activeClientId;
+      google.accounts.id.initialize({
+        client_id: activeClientId,
+        callback: handleCredential
+      });
+
+      const target = $("g-btn");
+      target.replaceChildren();
+      google.accounts.id.renderButton(target, {
+        theme: "filled_black",
+        size: "large",
+        shape: "pill",
+        text: "signin_with",
+        width: 280
+      });
+    }
+
+    /* Fallback Google-styled demo chooser when Client ID is not configured */
+    $("google-fallback-btn").addEventListener("click", () => {
+      const chooser = $("demo-chooser");
+      chooser.hidden = !chooser.hidden;
+    });
+
+    document.querySelectorAll(".demo-account-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const now = Date.now();
+        writeJson(PROFILE_KEY, {
+          sub: "demo-" + btn.dataset.demoEmail,
+          demo: true,
+          name: btn.dataset.demoName,
+          email: btn.dataset.demoEmail,
+          bio: btn.dataset.demoBio,
+          verified: true,
+          picture: "",
+          since: now,
+          last: now
+        });
+        render();
+        notify("Signed in (demo preview)");
+      });
+    });
+
+    /* Inline OAuth Client ID setup */
+    $("client-id-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = $("client-id-input").value.trim();
+      if (!raw.includes(".apps.googleusercontent.com")) {
+        notify("Enter a valid *.apps.googleusercontent.com Client ID");
+        return;
+      }
+      try { localStorage.setItem(CLIENT_KEY, raw); } catch {}
+      render();
+      initGoogle();
+      notify("Google Client ID saved");
+    });
+
+    /* Edit profile */
+    $("edit-toggle").addEventListener("click", () => {
+      const profile = readJson(PROFILE_KEY);
+      if (!profile) return;
+      $("edit-name").value = profile.name || "";
+      $("edit-bio").value = profile.bio || "";
+      $("edit-form").hidden = !$("edit-form").hidden;
+    });
+
+    $("edit-cancel").addEventListener("click", () => {
+      $("edit-form").hidden = true;
+    });
+
+    $("edit-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const profile = readJson(PROFILE_KEY);
+      if (!profile) return;
+      const nextName = $("edit-name").value.trim();
+      if (!nextName) return;
+      profile.name = nextName;
+      profile.bio = $("edit-bio").value.trim() || "Building ideas on Web Crate";
+      writeJson(PROFILE_KEY, profile);
+      $("edit-form").hidden = true;
+      render();
+      notify("Profile updated");
+    });
+
+    /* Sign out */
+    $("signout").addEventListener("click", () => {
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
+      $("edit-form").hidden = true;
+      removeKey(PROFILE_KEY);
+      render();
+      notify("Signed out");
+    });
+
+    render();
+    window.addEventListener("load", initGoogle);
+  </script>
+  <script src="https://accounts.google.com/gsi/client" async defer onload="initGoogle()"></script>
+</body>
+</html>

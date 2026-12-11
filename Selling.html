@@ -1,0 +1,812 @@
+<html lang="en"><head><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+
+  <title>Elon musk company - Space X merch — Web Crate</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="Promptly.css">
+
+  <style>
+    .selling-hero {
+      padding-bottom: 72px;
+    }
+
+    .price-card {
+      --ratio: 0;
+      --accent-glow: rgba(47, 140, 255, 0.36);
+      width: min(100%, 690px);
+      margin: 6px auto 0;
+      padding: 22px 24px 20px;
+      border: 1px solid var(--edge);
+      border-radius: 25px;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(47, 140, 255, 0.12), transparent 60%),
+        rgba(13, 13, 13, 0.94);
+      text-align: left;
+      box-shadow:
+        0 0 0 1px rgba(47, 140, 255, 0.12),
+        0 0 22px var(--accent-glow),
+        0 0 54px rgba(0, 180, 255, 0.16),
+        0 18px 44px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+      animation: fadeUp 0.65s 0.2s both;
+    }
+
+    .price-card:hover,
+    .price-card.is-active {
+      border-color: var(--blue-hot);
+      box-shadow:
+        0 0 0 1px rgba(0, 180, 255, 0.35),
+        0 0 28px rgba(0, 180, 255, 0.55),
+        0 0 70px rgba(47, 140, 255, 0.32),
+        0 20px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    .price-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .price-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .price-heading {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 650;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .price-tier {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 11px;
+      border: 1px solid rgba(77, 163, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(21, 27, 42, 0.85);
+      color: var(--blue-soft);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .price-tier-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-hot);
+      box-shadow: 0 0 10px var(--blue-hot);
+    }
+
+    .price-readout {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid rgba(77, 163, 255, 0.24);
+      border-radius: 16px;
+      background: rgba(8, 11, 18, 0.9);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .price-value {
+      display: inline-block;
+      margin: 0;
+      background: linear-gradient(105deg, #ffffff 10%, #7cc4ff 55%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(2rem, 5.5vw, 2.85rem);
+      font-weight: 750;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.16s ease;
+    }
+
+    .price-card.is-active .price-value {
+      transform: scale(1.04);
+    }
+
+    .price-unit {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    /* Integrated recessed control bar */
+    .price-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid rgba(77, 163, 255, 0.28);
+      border-radius: 999px;
+      background: linear-gradient(180deg, #07090e 0%, #0d111a 100%);
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.03);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .price-card.is-active .price-bar,
+    .price-bar:focus-within {
+      border-color: var(--blue-hot);
+      box-shadow:
+        inset 0 2px 10px rgba(0, 0, 0, 0.85),
+        0 0 20px rgba(0, 180, 255, 0.35);
+    }
+
+    .price-limit-btn {
+      flex: none;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.18s, border-color 0.18s, background 0.18s, box-shadow 0.18s;
+    }
+
+    .price-limit-btn:hover,
+    .price-limit-btn.is-hit {
+      border-color: rgba(77, 163, 255, 0.65);
+      background: rgba(47, 140, 255, 0.18);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(47, 140, 255, 0.35);
+    }
+
+    .price-track-wrap {
+      --thumb-size: 28px;
+      --thumb-x: calc(14px + (100% - 28px) * var(--ratio, 0));
+      position: relative;
+      flex: 1;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      user-select: none;
+    }
+
+    .price-track {
+      position: relative;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #141925;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    .price-fill {
+      position: relative;
+      height: 100%;
+      width: var(--thumb-x);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1f6bff 0%, #00b4ff 52%, #8068dc 86%, #e26b89 100%);
+      box-shadow:
+        0 0 14px rgba(0, 180, 255, 0.8),
+        0 0 28px rgba(47, 140, 255, 0.45);
+    }
+
+    .price-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      transform: translateX(-100%);
+      animation: barShimmer 2.6s ease-in-out infinite;
+    }
+
+    .price-ticks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .price-tick {
+      position: absolute;
+      top: 50%;
+      left: calc(14px + (100% - 28px) * var(--tick));
+      width: 3px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      transform: translate(-50%, -50%);
+      transition: background 0.2s, height 0.2s;
+    }
+
+    .price-tick.is-passed {
+      background: rgba(255, 255, 255, 0.52);
+    }
+
+    .price-thumb {
+      position: absolute;
+      top: 50%;
+      left: var(--thumb-x);
+      width: var(--thumb-size);
+      height: var(--thumb-size);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #dceeff 62%, #7cc4ff 100%);
+      border: 2.5px solid #00b4ff;
+      box-shadow:
+        0 0 0 4px rgba(0, 180, 255, 0.22),
+        0 0 18px rgba(0, 180, 255, 0.95),
+        0 4px 12px rgba(0, 0, 0, 0.6);
+      transform: translate(-50%, -50%);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .price-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      background: #1f6bff;
+      box-shadow: 0 0 8px rgba(31, 107, 255, 0.9);
+    }
+
+    .price-bubble {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      padding: 3px 9px;
+      border: 1px solid rgba(0, 180, 255, 0.65);
+      border-radius: 999px;
+      background: #0a1222;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 14px rgba(0, 180, 255, 0.35);
+      opacity: 0;
+      transform: translate(-50%, 4px) scale(0.92);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
+    .price-track-wrap:hover .price-thumb,
+    .price-card.is-active .price-thumb {
+      transform: translate(-50%, -50%) scale(1.12);
+      box-shadow:
+        0 0 0 6px rgba(0, 180, 255, 0.3),
+        0 0 24px rgba(0, 180, 255, 1),
+        0 6px 16px rgba(0, 0, 0, 0.7);
+    }
+
+    .price-track-wrap:hover .price-bubble,
+    .price-card.is-active .price-bubble {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .price-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: grab;
+      z-index: 4;
+    }
+
+    .price-slider:active {
+      cursor: grabbing;
+    }
+
+    .price-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 38px;
+    }
+
+    .price-slider::-moz-range-thumb {
+      width: 28px;
+      height: 38px;
+      border: 0;
+    }
+
+    .price-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .price-presets {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(21, 21, 21, 0.85);
+      color: #a4aec2;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.18s, border-color 0.18s, background 0.18s, color 0.18s, box-shadow 0.18s;
+    }
+
+    .preset-chip:hover {
+      transform: translateY(-1px);
+      border-color: #3a5fa8;
+      color: var(--blue-soft);
+    }
+
+    .preset-chip.is-current {
+      border-color: var(--blue-hot);
+      background: rgba(47, 140, 255, 0.2);
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(0, 180, 255, 0.32);
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      border-color: #3a5fa8;
+      background: #1b2232;
+      color: var(--blue-soft);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .back-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    @keyframes barShimmer {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(160%); }
+    }
+
+    @media (max-width: 560px) {
+      .price-card {
+        padding: 18px 15px 16px;
+        border-radius: 21px;
+      }
+
+      .price-top {
+        align-items: flex-end;
+        margin-bottom: 14px;
+      }
+
+      .price-readout {
+        padding: 6px 12px;
+      }
+
+      .price-bar {
+        gap: 7px;
+        padding: 6px 8px;
+      }
+
+      .price-limit-btn {
+        padding: 6px 9px;
+        font-size: 0.74rem;
+      }
+
+      .price-footer {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="topbar">
+
+    <a class="brand" href="#top" aria-label="Web Crate home">
+
+      <!-- ---------- LOGO: an isometric crate ---------- -->
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+
+          <defs>
+            <linearGradient id="crate-top" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#a9c8ff"></stop>
+              <stop offset="1" stop-color="#7aa7ff"></stop>
+            </linearGradient>
+            <linearGradient id="crate-left" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#4285f4"></stop>
+              <stop offset="1" stop-color="#2f5fd0"></stop>
+            </linearGradient>
+            <linearGradient id="crate-right" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8068dc"></stop>
+              <stop offset="1" stop-color="#5a43b8"></stop>
+            </linearGradient>
+          </defs>
+
+          <!-- Faces -->
+          <polygon points="24,3 43,14 24,25 5,14" fill="url(#crate-top)"></polygon>
+          <polygon points="5,14 24,25 24,45 5,34" fill="url(#crate-left)"></polygon>
+          <polygon points="43,14 24,25 24,45 43,34" fill="url(#crate-right)"></polygon>
+
+          <!-- Crate slats -->
+          <g stroke="rgba(0,0,0,0.35)" stroke-width="1.6" stroke-linecap="round">
+            <line x1="14.5" y1="8.5" x2="33.5" y2="19.5"></line>
+            <line x1="33.5" y1="8.5" x2="14.5" y2="19.5"></line>
+            <line x1="5" y1="24" x2="24" y2="35"></line>
+            <line x1="43" y1="24" x2="24" y2="35"></line>
+          </g>
+
+          <!-- Edge highlight -->
+          <polyline points="5,14 24,25 43,14" stroke="rgba(255,255,255,0.55)" stroke-width="1.4" stroke-linejoin="round"></polyline>
+
+        </svg>
+      </span>
+
+      <span class="brand-name">Web <span class="brand-accent">Crate</span></span>
+
+    </a>
+
+    <nav class="top-links" aria-label="Main navigation">
+
+      <button class="sell-ads-btn" id="sell-ads-btn" type="button">
+        📢 Sell Ads ($2.99 / ad)
+      </button>
+
+      <button class="premium-btn" id="premium-btn" type="button" aria-expanded="false" aria-controls="premium-box">
+        ★ Premium
+      </button>
+
+    </nav>
+
+
+    <!-- ---------- PREMIUM BOX ---------- -->
+    <div class="premium-box" id="premium-box" hidden="">
+
+      <button class="premium-close" id="premium-close" type="button" aria-label="Close">
+        ×
+      </button>
+
+      <h2 class="premium-title">Premium Perks</h2>
+
+      <ul class="premium-list">
+        <li>20% discount on all websites</li>
+        <li>3 free Prompt sends</li>
+        <li>No ads</li>
+    <li style="color: Yellow;">Unlock Bidding</li>
+      </ul>
+      <button id="Ant">5.99 $</button>
+      
+
+    </div>
+
+  </header>
+
+
+  <!-- ==================== MAIN ==================== -->
+  <main class="hero selling-hero" id="top">
+    <h1 class="headline" id="big-title" aria-live="polite">Elon musk company - Space X merch</h1>
+    <p class="subhead">Choose your asking price</p>
+    <section class="price-card" id="price-card" aria-label="Choose an asking price" style="--ratio: 0.5800; --accent-glow: rgba(47, 140, 255, 0.48);">
+      <div class="price-top">
+        <div class="price-meta">
+          <h2 class="price-heading" width="100px">Your price</h2>
+          
+        </div>
+        <div class="price-readout">
+          <output class="price-value" id="price-value" for="price-slider">$137</output>
+          <span class="price-unit">USD</span>
+        </div>
+      </div>
+
+      <div class="price-bar">
+        <button class="price-limit-btn" type="button" data-price="50" aria-label="Set minimum price $50">$50</button>
+
+        <div class="price-track-wrap">
+          <div class="price-track" aria-hidden="true">
+            <div class="price-fill"></div>
+            <div class="price-ticks">
+              <span class="price-tick is-passed" style="--tick: 0" data-tick-price="50"></span>
+              <span class="price-tick is-passed" style="--tick: 0.3333" data-tick-price="100"></span>
+              <span class="price-tick" style="--tick: 0.6667" data-tick-price="150"></span>
+              <span class="price-tick" style="--tick: 1" data-tick-price="200"></span>
+            </div>
+          </div>
+
+          <div class="price-thumb" aria-hidden="true">
+            <span class="price-bubble" id="price-bubble">$137</span>
+          </div>
+
+          <input class="price-slider" id="price-slider" type="range" min="50" max="200" step="1" value="50" aria-label="Price from 50 to 200 dollars">
+        </div>
+
+        <button class="price-limit-btn" type="button" data-price="200" aria-label="Set maximum price $200">$200</button>
+      </div>
+
+      <div class="price-footer">
+        <div class="price-presets" aria-label="Quick price presets">
+          <button class="preset-chip" type="button" data-price="50">$50</button>
+          <button class="preset-chip" type="button" data-price="100">$100</button>
+          <button class="preset-chip" type="button" data-price="150">$150</button>
+          <button class="preset-chip" type="button" data-price="200">$200</button>
+        </div>
+
+        <a class="back-link" href="promptly.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7"></path>
+          </svg>
+          Edit your prompt
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    Prompt saved on this device
+  </div>
+
+
+  <script src="promptly.js"></script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+  <script>
+    // 1. Grab whatever random word was typed
+    const params = new URLSearchParams(window.location.search);
+    const userIdea = params.get("prompt") || "Bring your idea to life";
+    const title = document.getElementById("big-title");
+    const card = document.getElementById("price-card");
+    const slider = document.getElementById("price-slider");
+    const value = document.getElementById("price-value");
+    const bubble = document.getElementById("price-bubble");
+    const tierLabel = document.getElementById("price-tier-label");
+    const priceButtons = document.querySelectorAll("[data-price]");
+    const ticks = document.querySelectorAll("[data-tick-price]");
+
+    title.textContent = userIdea;
+    document.title = userIdea + " — Web Crate";
+
+    const tiers = [
+      { max: 84, label: "Starter build" },
+      { max: 129, label: "Standard build" },
+      { max: 169, label: "Pro build" },
+      { max: Infinity, label: "Flagship build" }
+    ];
+
+    const updatePrice = () => {
+      const num = Number(slider.value);
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const ratio = (num - min) / (max - min);
+      const formatted = "$" + num;
+
+      value.textContent = formatted;
+      bubble.textContent = formatted;
+      card.style.setProperty("--ratio", ratio.toFixed(4));
+      card.style.setProperty("--accent-glow", `rgba(47, 140, 255, ${(0.28 + ratio * 0.34).toFixed(2)})`);
+      tierLabel.textContent = tiers.find((tier) => num <= tier.max).label;
+
+      priceButtons.forEach((btn) => {
+        const isMatch = Number(btn.dataset.price) === num;
+        btn.classList.toggle("is-current", isMatch);
+        btn.classList.toggle("is-hit", isMatch);
+      });
+
+      ticks.forEach((tick) => {
+        tick.classList.toggle("is-passed", num >= Number(tick.dataset.tickPrice));
+      });
+    };
+
+    const setActive = (active) => card.classList.toggle("is-active", active);
+
+    slider.addEventListener("input", updatePrice);
+    slider.addEventListener("pointerdown", () => setActive(true));
+    slider.addEventListener("focus", () => setActive(true));
+    window.addEventListener("pointerup", () => setActive(false));
+    slider.addEventListener("blur", () => setActive(false));
+
+    priceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        slider.value = btn.dataset.price;
+        updatePrice();
+      });
+    });
+
+    updatePrice();
+  </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body></html>

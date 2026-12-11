@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+
+  <defs>
+    <linearGradient id="crate-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a9c8ff"/>
+      <stop offset="1" stop-color="#7aa7ff"/>
+    </linearGradient>
+    <linearGradient id="crate-left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4285f4"/>
+      <stop offset="1" stop-color="#2f5fd0"/>
+    </linearGradient>
+    <linearGradient id="crate-right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8068dc"/>
+      <stop offset="1" stop-color="#5a43b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Faces -->
+  <polygon points="24,3 43,14 24,25 5,14"   fill="url(#crate-top)"/>
+  <polygon points="5,14 24,25 24,45 5,34"   fill="url(#crate-left)"/>
+  <polygon points="43,14 24,25 24,45 43,34" fill="url(#crate-right)"/>
+
+  <!-- Crate slats -->
+  <g stroke="rgba(0,0,0,0.35)" stroke-width="2" stroke-linecap="round">
+    <line x1="14.5" y1="8.5" x2="33.5" y2="19.5"/>
+    <line x1="33.5" y1="8.5" x2="14.5" y2="19.5"/>
+    <line x1="5"    y1="24"  x2="24"   y2="35"/>
+    <line x1="43"   y1="24"  x2="24"   y2="35"/>
+  </g>
+
+  <!-- Edge highlight -->
+  <polyline points="5,14 24,25 43,14" stroke="rgba(255,255,255,0.55)" stroke-width="1.6" stroke-linejoin="round"/>
+
+</svg>
